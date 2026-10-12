@@ -1,10 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import heroStatue from "@/assets/hero-statue.jpg";
+import herosection from "@/assets/herosection.png";
 import prayerWheel from "@/assets/prayer-wheel.jpg";
 import malaHand from "@/assets/mala-hand.jpg";
 import dharmaDoor from "@/assets/dharma-door.png";
-import logo from "@/assets/logo.png";
+import DigitalChem from "@/assets/Digital_Mala.png";
+import EnhancedChem from "@/assets/enhancechem.png";
+import VoiceRecognition from "@/assets/Voice_Recitation.png";
+import oldman from "@/assets/oldman.jpg";
+import guruappuser from "@/assets/guruappuserlogin.webp";
+import chem from "@/assets/chem.png";
+import hung from "@/assets/hung.png";
+import { ExperienceScrollController } from "@/components/ui/scroll";
+import { ExperienceCards } from "@/components/ui/experience-cards";
+import { SiteHeader } from "@/components/ui/site-header";
+import { SiteFooter } from "@/components/ui/site-footer";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,34 +36,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function NavLink({
-  href,
-  children,
-  active,
-}: {
-  href: string;
-  children: React.ReactNode;
-  active?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      className={`text-sm font-medium transition-colors hover:text-accent ${
-        active ? "text-accent" : "text-foreground/80"
-      }`}
-    >
-      {children}
-    </a>
-  );
-}
-
-function CircleButton({
-  href,
-  label,
-}: {
-  href: string;
-  label: string;
-}) {
+function CircleButton({ href, label }: { href: string; label: string }) {
   return (
     <a
       href={href}
@@ -62,10 +46,7 @@ function CircleButton({
       <span className="absolute inset-0 animate-[spin_18s_linear_infinite] rounded-full">
         <svg viewBox="0 0 100 100" className="h-full w-full">
           <defs>
-            <path
-              id="circlePath"
-              d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"
-            />
+            <path id="circlePath" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
           </defs>
 
           <text className="fill-primary-foreground text-[8px] tracking-[0.3em]">
@@ -91,55 +72,35 @@ function CircleButton({
 
 function Index() {
   const [submitted, setSubmitted] = useState(false);
+  const [activeCard, setActiveCard] = useState(0);
+
+  useEffect(() => {
+    const section = document.getElementById("experience");
+    if (!section) return;
+
+    const handleCardChange = (event: Event) => {
+      setActiveCard((event as CustomEvent<number>).detail);
+    };
+
+    section.addEventListener("experience-card-change", handleCardChange);
+    return () => {
+      section.removeEventListener("experience-card-change", handleCardChange);
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* =========================================================
           HEADER
       ========================================================= */}
-      <header className="fixed left-1/2 top-4 z-50 w-[min(95%,1200px)] -translate-x-1/2 rounded-full border border-border/60 bg-background/70 px-4 py-3 backdrop-blur-xl md:px-6">
-        <div className="flex items-center justify-between gap-4">
-          <a href="#" className="flex items-center gap-2">
-            <img
-              src={logo}
-              alt="Guru App logo"
-              className="h-8 w-8"
-            />
-          </a>
-
-          <nav className="hidden items-center gap-6 md:flex">
-            <NavLink href="#" active>
-              Home
-            </NavLink>
-
-            <NavLink href="#about">
-              About
-            </NavLink>
-
-            <NavLink href="#development">
-              Development
-            </NavLink>
-
-            <NavLink href="#download">
-              Download App
-            </NavLink>
-
-            <span className="text-sm text-muted-foreground">
-              EN |{" "}
-              <span className="font-serif">
-                ཇོང་ཁ
-              </span>
-            </span>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader active="home" />
 
       {/* =========================================================
           HERO
       ========================================================= */}
       <section className="relative h-screen min-h-[700px] w-full overflow-hidden">
         <img
-          src={heroStatue}
+          src={herosection}
           alt="Golden Guru Rinpoche statue with stupas and devotees"
           className="absolute inset-0 h-full w-full object-cover"
           width={1920}
@@ -159,148 +120,130 @@ function Index() {
         </div>
       </section>
 
-        {/* =========================================================
+      {/* =========================================================
             CENTER IMAGE + FOUR FEATURE CARDS
         ========================================================= */}
-        <section className="relative overflow-hidden bg-background py-24 md:py-12">
-          <div className="mx-auto max-w-7xl px-6 md:px-10">
+      <section className="relative overflow-hidden bg-background py-24 md:py-12">
+        <div className="mx-auto max-w-7xl px-6 md:px-10">
+          {/* Section Heading */}
+          <div className="mx-auto mb-16 max-w-2xl text-center md:mb-20">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
+              A Practice Made Simple
+            </p>
 
-            {/* Section Heading */}
-            <div className="mx-auto mb-16 max-w-2xl text-center md:mb-20">
-              <p className="text-sm font-medium uppercase tracking-[0.3em] text-accent">
-                A Practice Made Simple
-              </p>
+            <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
+              Your practice.
+              <span className="italic text-accent">Your offering.</span>
+            </h2>
 
-              <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight md:text-5xl">
-                Your practice.
-                <span className="italic text-accent">
-                  Your offering.
-                </span>
-              </h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
+              A simple and meaningful way to keep your practice connected, consistent, and part of
+              something greater.
+            </p>
+          </div>
 
-              <p className="mt-5 text-sm leading-relaxed text-muted-foreground md:text-base">
-                A simple and meaningful way to keep your practice connected,
-                consistent, and part of something greater.
-              </p>
+          {/* Main Layout */}
+          <div className="grid items-center gap-10 md:grid-cols-[1fr_1.2fr_1fr] md:gap-12">
+            {/* LEFT COLUMN */}
+            <div className="flex flex-col gap-10">
+              {/* Card 1 */}
+              <div className="group text-left md:text-right">
+                <div className="flex items-start gap-4 md:flex-row-reverse">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                    01
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-semibold">Track Your Practice</h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Keep track of every recitation and watch your practice grow one count at a
+                      time.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Card 2 */}
+              <div className="group text-left md:text-right">
+                <div className="flex items-start gap-4 md:flex-row-reverse">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                    02
+                  </div>
+
+                  <div>
+                    <h3 className="text-xl font-semibold">Offer Your Merit</h3>
+
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Your individual practice becomes part of a collective offering for the benefit
+                      of all.
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Main Layout */}
-            <div className="grid items-center gap-10 md:grid-cols-[1fr_1.2fr_1fr] md:gap-12">
+            {/* CENTER IMAGE */}
+            <div className="relative mx-auto w-full max-w-[420px]">
+              {/* Decorative Circle */}
+              <div className="absolute -inset-6 rounded-full border border-accent/10 md:-inset-10" />
+              <div className="absolute -inset-12 rounded-full border border-accent/5 md:-inset-16" />
 
-              {/* LEFT COLUMN */}
-              <div className="flex flex-col gap-10">
+              {/* Image */}
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[var(--shadow-soft)]">
+                <img
+                  src={malaHand}
+                  alt="Hand holding mala beads"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                  width={1024}
+                  height={1024}
+                />
 
-                {/* Card 1 */}
-                <div className="group text-left md:text-right">
-                  <div className="flex items-start gap-4 md:flex-row-reverse">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-                      01
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-semibold">
-                        Track Your Practice
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        Keep track of every recitation and watch your
-                        practice grow one count at a time.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Card 2 */}
-                <div className="group text-left md:text-right">
-                  <div className="flex items-start gap-4 md:flex-row-reverse">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-                      02
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-semibold">
-                        Offer Your Merit
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        Your individual practice becomes part of a
-                        collective offering for the benefit of all.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
               </div>
+            </div>
 
-              {/* CENTER IMAGE */}
-              <div className="relative mx-auto w-full max-w-[420px]">
-                {/* Decorative Circle */}
-                <div className="absolute -inset-6 rounded-full border border-accent/10 md:-inset-10" />
-                <div className="absolute -inset-12 rounded-full border border-accent/5 md:-inset-16" />
+            {/* RIGHT COLUMN */}
+            <div className="flex flex-col gap-10">
+              {/* Card 3 */}
+              <div className="group text-left">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                    03
+                  </div>
 
-                {/* Image */}
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-[var(--shadow-soft)]">
-                  <img
-                    src={malaHand}
-                    alt="Hand holding mala beads"
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                    width={1024}
-                    height={1024}
-                  />
+                  <div>
+                    <h3 className="text-xl font-semibold">Recite With Ease</h3>
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Use digital counting, NFC, or voice recognition to make your practice
+                      effortless.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              {/* RIGHT COLUMN */}
-              <div className="flex flex-col gap-10">
+              {/* Card 4 */}
+              <div className="group text-left">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
+                    04
+                  </div>
 
-                {/* Card 3 */}
-                <div className="group text-left">
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-                      03
-                    </div>
+                  <div>
+                    <h3 className="text-xl font-semibold">Practice Together</h3>
 
-                    <div>
-                      <h3 className="text-xl font-semibold">
-                        Recite With Ease
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        Use digital counting, NFC, or voice recognition
-                        to make your practice effortless.
-                      </p>
-                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Connect your personal devotion with a shared journey of compassion and unity.
+                    </p>
                   </div>
                 </div>
-
-                {/* Card 4 */}
-                <div className="group text-left">
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/10 text-sm font-semibold text-accent">
-                      04
-                    </div>
-
-                    <div>
-                      <h3 className="text-xl font-semibold">
-                        Practice Together
-                      </h3>
-
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        Connect your personal devotion with a shared
-                        journey of compassion and unity.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
               </div>
-
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
       {/* =========================================================
           OFFER YOUR MERIT
@@ -332,9 +275,9 @@ function Index() {
           STORY / ABOUT
       ========================================================= */}
       {/* <section id="about"className="relative overflow-hidden bg-background py-24 md:py-32"> */}
-        {/* <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20 md:px-10"> */}
-          {/* Image */}
-          {/* <div className="relative">
+      {/* <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 md:grid-cols-2 md:gap-20 md:px-10"> */}
+      {/* Image */}
+      {/* <div className="relative">
             <div className="aspect-[3/4] overflow-hidden rounded-3xl shadow-[var(--shadow-soft)]">
               <img
                 src={heroStatue}
@@ -347,8 +290,8 @@ function Index() {
             </div>
           </div> */}
 
-          {/* Content */}
-          {/* <div className="max-w-xl">
+      {/* Content */}
+      {/* <div className="max-w-xl">
             <h2 className="text-5xl font-bold leading-[1.05] tracking-tight md:text-6xl">
               Unlock
               <br />
@@ -382,7 +325,7 @@ function Index() {
               </svg>
             </a>
           </div> */}
-        {/* </div> */}
+      {/* </div> */}
       {/* </section> */}
 
       {/* =========================================================
@@ -400,91 +343,48 @@ function Index() {
       </section> */}
 
       {/* =========================================================
-          USER EXPERIENCE
-      ========================================================= */}
-      <section
-        id="development"
-        className="relative overflow-hidden bg-[var(--gradient-sky)] py-24 md:py-12"
-      >
-        <div className="mx-auto max-w-7xl px-6 md:px-10">
-          {/* Heading */}
-          <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-            <h2 className="text-4xl font-bold tracking-tight text-foreground md:text-5xl">
+    USER EXPERIENCE — SCROLL-DRIVEN 60/40 LAYOUT
+========================================================= */}
+
+      {/* User Experience Section */}
+      <section id="experience" className="relative bg-[#f5f3ef] text-[#252525]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 md:grid-cols-5 md:gap-8 md:px-10">
+          {/* LEFT SIDE — 60% WIDTH */}
+          <div className="flex flex-col justify-center py-16 md:col-span-3 md:sticky md:top-0 md:h-screen">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
               User Experience
+            </p>
+
+            <h2 className="text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+              A more meaningful
+              <br />
+              way to practice.
             </h2>
 
-            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Quality, simplicity, and comfort
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground pt-8">
+              Discover a thoughtful digital experience designed to bring your spiritual practice
+              into everyday life. Explore mantras, count recitations, and build a consistent
+              practice wherever you are.
             </p>
+
+            {/* <div className="mt-8 flex gap-3">
+              {[0, 1, 2].map((index) => (
+                <span
+                  key={index}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    activeCard === index ? "w-10 bg-[#a7794c]" : "w-4 bg-gray-300"
+                  }`}
+                />
+              ))}
+            </div> */}
           </div>
 
-          {/* Cards */}
-          <div className="grid gap-4 md:grid-cols-3 md:gap-6">
-            {/* Card 1 */}
-            <div className="relative h-[360px] overflow-hidden rounded-3xl bg-[#eee7da]">
-              <img
-                src=""
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-                <p className="text-3xl font-light text-foreground md:text-4xl">
-                  Digital Chem
-                </p>
-
-                <p className="mt-3 max-w-sm text-xs font-medium leading-relaxed text-foreground/70">
-                  Swipe the screen as you would turn your chem to track
-                  your count. Your accumulation of merit flows into the
-                  collective count. Guru bead will reappear after 108
-                  counts to indicate you have completed one cycle.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 2 */}
-            <div className="relative h-[360px] overflow-hidden rounded-3xl bg-[#d9d0c0]">
-              <img
-                src=""
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-                <p className="text-3xl font-light text-foreground md:text-4xl">
-                  Enhanced Chem
-                </p>
-
-                <p className="mt-3 max-w-sm text-xs font-medium leading-relaxed text-foreground/70">
-                  As an enhancement to your existing chem practice, an
-                  NFC tag can be added to your chem which seamlessly
-                  transfers your count to the app. Integrated counting
-                  with NFC tag.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="relative h-[360px] overflow-hidden rounded-3xl bg-[#c7b9a3]">
-              <img
-                src=""
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-                <p className="text-3xl font-light text-foreground md:text-4xl">
-                  Voice Recognition
-                </p>
-
-                <p className="mt-3 max-w-sm text-xs font-medium leading-relaxed text-foreground/70">
-                  By reciting the prayer correctly, your merit and
-                  prayer count will be registered.
-                </p>
-              </div>
-            </div>
-          </div>
+          {/* RIGHT SIDE — 40% WIDTH */}
+          <ExperienceCards activeCard={activeCard} />
         </div>
+
+        {/* Scroll controller */}
+        <ExperienceScrollController />
       </section>
 
       {/* =========================================================
@@ -496,14 +396,12 @@ function Index() {
           <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
             <h2 className="text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
               One purpose. One practice.
-              <br />
-              A timeless act of unity.
+              <br />A timeless act of unity.
             </h2>
 
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              From task tracking to real-time chat, our features are
-              built to keep your team connected, organized, and moving
-              forward—together.
+              From task tracking to real-time chat, our features are built to keep your team
+              connected, organized, and moving forward—together.
             </p>
           </div>
 
@@ -511,29 +409,19 @@ function Index() {
           <div className="grid gap-4 md:grid-cols-12 md:gap-6">
             {/* Large Card */}
             <div className="group relative h-[300px] overflow-hidden rounded-3xl bg-[#d8c7ad] md:col-span-8">
-              <img
-                src=""
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
 
               <div className="absolute bottom-0 left-0 max-w-xl p-6 md:p-8">
-                <h3 className="text-xl font-medium text-white">
-                  What are we inviting you to do?
-                </h3>
+                <h3 className="text-xl font-medium text-white">What are we inviting you to do?</h3>
 
                 <p className="mt-3 text-xs leading-relaxed text-white/75">
-                  We're inviting you to take part in a shared spiritual
-                  journey. Recite the Vajra Guru mantra with presence,
-                  and help build a national offering of well-being that
+                  We're inviting you to take part in a shared spiritual journey. Recite the Vajra
+                  Guru mantra with presence, and help build a national offering of well-being that
                   transcends generations.
                 </p>
 
                 <p className="mt-3 text-xs italic leading-relaxed text-white/70">
-                  "It's not just a practice. It's a gift of gratitude,
-                  created together."
+                  "It's not just a practice. It's a gift of gratitude, created together."
                 </p>
               </div>
             </div>
@@ -541,8 +429,8 @@ function Index() {
             {/* Image Card */}
             <div className="group relative h-[300px] overflow-hidden rounded-3xl bg-[#eee7da] md:col-span-4">
               <img
-                src=""
-                alt=""
+                src={oldman}
+                alt="Old Man"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
@@ -550,39 +438,28 @@ function Index() {
             {/* Image Card */}
             <div className="group relative h-[300px] overflow-hidden rounded-3xl bg-[#c1ae94] md:col-span-4">
               <img
-                src=""
-                alt=""
+                src={guruappuser}
+                alt="Guru App User"
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
 
             {/* Why does it matter */}
             <div className="group relative h-[300px] overflow-hidden rounded-3xl bg-[#59694e] md:col-span-8">
-              <img
-                src=""
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-
               <div className="absolute inset-0 bg-gradient-to-r from-[#59694e]/90 via-[#59694e]/30 to-transparent" />
 
               <div className="absolute bottom-0 left-0 max-w-xl p-6 text-white md:p-8">
-                <h3 className="text-xl font-medium">
-                  Why does it matter?
-                </h3>
+                <h3 className="text-xl font-medium">Why does it matter?</h3>
 
                 <p className="mt-3 text-xs leading-relaxed text-white/70">
-                  In addition to supporting mantra recitation, the app
-                  features a gamified experience of the eight
-                  manifestations of Guru Rinpoche. This element is not
-                  intended as a historical retelling but as a meaningful
-                  way for people to rediscover the manifestations and
-                  their significance.
+                  In addition to supporting mantra recitation, the app features a gamified
+                  experience of the eight manifestations of Guru Rinpoche. This element is not
+                  intended as a historical retelling but as a meaningful way for people to
+                  rediscover the manifestations and their significance.
                 </p>
 
                 <p className="mt-3 text-xs italic leading-relaxed text-white/70">
-                  "When devotion meets unity, we turn a sacred sound into
-                  a national offering."
+                  "When devotion meets unity, we turn a sacred sound into a national offering."
                 </p>
               </div>
             </div>
@@ -593,14 +470,11 @@ function Index() {
       {/* =========================================================
           GLIMPSE OF WHAT'S TO COME
       ========================================================= */}
-      <section
-        id="bento"
-        className="bg-background py-24 md:py-12"
-      >
+      <section id="bento" className="bg-background py-24 md:py-12">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           {/* Heading */}
           <div className="mb-12 text-center md:mb-16">
-            <p className="text-md font-medium uppercase tracking-[0.3em] text-accent">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-accent">
               Glimpse of what's to come
             </p>
           </div>
@@ -629,9 +503,8 @@ function Index() {
                 </h3>
 
                 <p className="max-w-lg text-sm italic leading-relaxed text-white/85 md:text-base">
-                  "A place where prayers travel the world benefiting
-                  others. Your recitations, your rhythm — captured in
-                  every count. Enhanced. Effortless. Exciting."
+                  "A place where prayers travel the world benefiting others. Your recitations, your
+                  rhythm — captured in every count. Enhanced. Effortless. Exciting."
                 </p>
               </div>
             </a>
@@ -670,39 +543,17 @@ function Index() {
 
           <div className="relative z-10 mx-auto flex h-full max-w-7xl items-end px-6 pb-10 md:px-10 md:pb-14">
             <span className="italic max-w-3xl text-4xl font-bold leading-[1.05] text-white drop-shadow-lg md:text-4xl">
-                “A spiritual companion to keep track of your mantra recitations for the benefit of all sentient beings including yourself.”
-              </span>
+              “A spiritual companion to keep track of your mantra recitations for the benefit of all
+              sentient beings including yourself.”
+            </span>
           </div>
         </div>
       </section>
 
- 
-
       {/* =========================================================
           FOOTER
       ========================================================= */}
-      <footer
-        id="download"
-        className="border-t border-border bg-secondary/40 py-10"
-      >
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row md:px-10">
-          <div className="flex items-center gap-3">
-            <img
-              src={logo}
-              alt="Guru App"
-              className="h-8 w-8"
-            />
-
-            <span className="text-sm text-muted-foreground">
-              Copyright 2025 ©
-            </span>
-          </div>
-
-          <p className="text-sm text-muted-foreground">
-            Designed & Developed with devotion.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
