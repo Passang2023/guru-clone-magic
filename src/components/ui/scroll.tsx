@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export function ExperienceScrollController() {
   useEffect(() => {
-    const section = document.getElementById("development");
+    const section = document.getElementById("experience");
     const track = document.getElementById("experience-scroll-track");
 
     if (!section || !track) return;
@@ -10,7 +10,7 @@ export function ExperienceScrollController() {
     let lastCard = -1;
 
     const handleScroll = () => {
-      if (window.innerWidth < 768) return;
+      if (window.innerWidth < 1024) return;
 
       const rect = track.getBoundingClientRect();
       const scrollableDistance = track.offsetHeight - window.innerHeight;

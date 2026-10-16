@@ -1,54 +1,96 @@
-import DigitalChem from "@/assets/Digital_Mala.png";
-import EnhancedChem from "@/assets/enhancechem.png";
-import VoiceRecognition from "@/assets/Voice_Recitation.png";
+import { useEffect, useRef } from "react";
+import video from "@/assets/video.mp4";
+import nfc from "@/assets/nfc.mp4";
 
 const CARDS = [
   {
     title: "Digital Chem",
     description:
       "Swipe the screen as you would turn your chem to track your count. Your accumulation of merit flows into the collective count. The Guru bead reappears after 108 counts to indicate that you have completed one cycle.",
-    image: DigitalChem,
-    background: "#eee7da",
+    video: video,
   },
   {
     title: "Enhanced Chem",
     description:
       "Enhance your existing chem practice with an NFC tag that seamlessly transfers your count to the app, making traditional counting easier to track digitally.",
-    image: EnhancedChem,
-    background: "#d9d0c0",
+    video: video,
   },
   {
     title: "Voice Recognition",
     description:
       "By reciting the prayer correctly, your merit and prayer count will be registered, giving you another convenient way to record your practice.",
-    image: VoiceRecognition,
-    background: "#c7b9a3",
+    video: video,
   },
 ];
 
 type ExperienceCardsProps = {
   activeCard: number;
+  onCardChange?: (index: number) => void;
 };
 
-export function ExperienceCards({ activeCard }: ExperienceCardsProps) {
-  const card = CARDS[activeCard];
+export function ExperienceCards({ activeCard, onCardChange }: ExperienceCardsProps) {
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const touchStartX = useRef<number | null>(null);
+
+  const totalCards = CARDS.length;
+
+  const goToCard = (index: number) => {
+    onCardChange?.((index + totalCards) % totalCards);
+  };
+
+  const handleTouchStart = (event: React.TouchEvent) => {
+    touchStartX.current = event.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent) => {
+    if (window.innerWidth >= 1024 || touchStartX.current === null) {
+      touchStartX.current = null;
+      return;
+    }
+
+    const delta = event.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+
+    if (Math.abs(delta) < 50) return;
+
+    goToCard(delta < 0 ? activeCard + 1 : activeCard - 1);
+  };
+
+  useEffect(() => {
+    videoRefs.current.forEach((vid, index) => {
+      if (!vid) return;
+
+      if (index === activeCard) {
+        void vid.play().catch(() => {});
+      } else {
+        vid.pause();
+        vid.currentTime = 0;
+      }
+    });
+  }, [activeCard]);
 
   return (
-    <div className="relative md:col-span-2">
-      <div id="experience-scroll-track" className="relative md:h-[300vh]">
-        <div className="md:sticky md:top-0 md:flex md:h-screen md:items-center">
+    <div className="relative lg:col-span-2">
+      <div id="experience-scroll-track" className="relative lg:h-[300vh]">
+        <div className="lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center">
           <div
-            className="flex h-[70vh] max-h-[720px] min-h-[520px] w-full flex-col overflow-hidden rounded-3xl shadow-xl transition-colors duration-500"
-            style={{ backgroundColor: card.background }}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+            className="flex h-[70vh] max-h-[720px] min-h-[520px] w-full flex-col overflow-hidden rounded-3xl bg-card shadow-xl transition-colors duration-500 md:h-[55vh] md:max-h-[560px] md:min-h-[420px] lg:h-[70vh] lg:max-h-[720px] lg:min-h-[520px]"
           >
-            {/* Image */}
-            <div className="relative h-[55%] overflow-hidden">
+            {/* Video Section */}
+            <div className="relative h-[65%] overflow-hidden bg-black">
               {CARDS.map((item, index) => (
-                <img
+                <video
                   key={item.title}
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
+                  ref={(el) => {
+                    videoRefs.current[index] = el;
+                  }}
+                  src={item.video}
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
                   className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
                     index === activeCard
                       ? "translate-y-0 opacity-100"
@@ -60,7 +102,7 @@ export function ExperienceCards({ activeCard }: ExperienceCardsProps) {
               ))}
             </div>
 
-            {/* Text */}
+            {/* Text Section */}
             <div className="grid flex-1 content-center p-6 md:p-8">
               {CARDS.map((item, index) => (
                 <div
@@ -73,20 +115,36 @@ export function ExperienceCards({ activeCard }: ExperienceCardsProps) {
                         : "-translate-y-8 opacity-0"
                   }`}
                 >
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#a7794c]">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
                     Feature 0{index + 1}
                   </p>
 
-                  <h3 className="text-3xl font-light leading-tight text-[#252525] md:text-4xl">
+                  <h3 className="text-3xl font-light leading-tight text-foreground md:text-4xl">
                     {item.title}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-[#252525]/70 md:text-base">
+                  <p className="mt-4 text-sm leading-7 text-muted-foreground md:text-base">
                     {item.description}
                   </p>
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Card navigator (mobile & tablet) */}
+          <div className="mt-6 flex items-center justify-center gap-3 lg:hidden">
+            {CARDS.map((item, index) => (
+              <button
+                key={item.title}
+                type="button"
+                aria-label={`Go to ${item.title}`}
+                aria-current={index === activeCard}
+                onClick={() => goToCard(index)}
+                className={`h-2 rounded-full transition-all duration-300 ${
+                  index === activeCard ? "w-8 bg-accent" : "w-2 bg-border"
+                }`}
+              />
+            ))}
           </div>
         </div>
       </div>

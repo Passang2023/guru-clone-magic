@@ -2,11 +2,17 @@ type SectionHeaderProps = {
   tagline?: string;
   title: string;
   description?: string;
+  maxWidthClassName?: string;
 };
 
-const SectionHeader = ({ tagline, title, description }: SectionHeaderProps) => {
+const SectionHeader = ({
+  tagline,
+  title,
+  description,
+  maxWidthClassName = "max-w-3xl",
+}: SectionHeaderProps) => {
   return (
-    <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
+    <div className={`mx-auto mb-12 text-center md:mb-16 ${maxWidthClassName}`}>
       {tagline && (
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-accent">
           {tagline}

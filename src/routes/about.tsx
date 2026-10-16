@@ -46,65 +46,62 @@ function RouteComponent() {
       <SiteHeader active="about" />
 
       <main>
-        <section className="relative overflow-hidden bg-[#f0f0f0] pt-32 md:py-20 md:pt-40">
+        <section className="relative overflow-hidden bg-background pt-32 md:py-20 md:pt-40">
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
             {/* Section Header */}
-            <SectionHeader tagline="About Us" title="Our Identity, Vision and Values" />
+            <SectionHeader
+              tagline="About Us"
+              title="Our Identity, Vision and Values"
+              maxWidthClassName="max-w-3xl md:max-w-4xl lg:max-w-5xl"
+            />
 
-            {/* Core Values */}
-            <div className="relative z-20 mx-auto grid max-w-3xl grid-cols-2 overflow-hidden rounded-2xl bg-accent shadow-md">
-              {[
-                {
-                  icon: "◉",
-                  title: "Vision",
-                },
-                {
-                  icon: "✥",
-                  title: "Key Purpose",
-                },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="flex min-h-[110px] flex-col items-center justify-center px-6 py-6 text-center text-white transition-colors hover:bg-[#D9361E] md:min-h-[125px]"
-                >
+            {/* Vision & Key Purpose */}
+            <div className="relative mx-auto max-w-3xl md:max-w-4xl lg:max-w-5xl">
+              <div className="grid md:grid-cols-2">
+                {/* Vision label */}
+                <div className="relative z-20 mx-auto flex min-h-[110px] w-full max-w-xs flex-col items-center justify-center rounded-2xl bg-accent px-6 py-6 text-center text-white shadow-md md:ml-auto md:mr-0 md:min-h-[125px] md:rounded-br-none md:rounded-tr-none">
                   <span aria-hidden="true" className="mb-3 text-2xl leading-none md:text-3xl">
-                    {item.icon}
+                    ◉
                   </span>
 
-                  <p className="text-sm font-semibold md:text-base">{item.title}</p>
+                  <p className="text-sm font-semibold md:text-base">Vision</p>
                 </div>
-              ))}
-            </div>
 
-            {/* Vision & Mission */}
-            <div className="relative z-10 -mt-5 rounded-2xl bg-white px-6 pb-8 pt-12 shadow-sm sm:px-8 md:-mt-7 md:px-12 md:pb-10 md:pt-14">
-              <div className="grid gap-8 md:grid-cols-2 md:gap-0">
-                {/* Vision */}
-                <div className="md:border-r md:border-[#d6d6d6] md:pr-10">
+                {/* Vision text */}
+                <div className="relative z-10 -mt-[55px] rounded-2xl bg-white px-6 pb-8 pt-20 shadow-sm sm:px-8 md:col-start-1 md:row-start-2 md:-mt-[62px] md:rounded-br-none md:rounded-tr-none md:border-r md:border-border md:px-12 md:pb-10 md:pr-10 md:pt-24">
                   <div className="mb-3 flex items-center gap-2">
-                    <p className="max-w-md text-xs leading-relaxed text-[#30352f] md:text-sm">
+                    <p className="max-w-md text-xs leading-relaxed text-muted-foreground md:text-sm">
                       The Guru App is a sacred digital initiative designed to unite individuals and
                       communities in a shared spiritual mission. The collective recitation of 7
                       billion Vajra Guru mantras.
                     </p>
                   </div>
 
-                  <p className="max-w-md text-xs leading-relaxed text-[#30352f] md:text-sm">
+                  <p className="max-w-md text-xs leading-relaxed text-muted-foreground md:text-sm">
                     Our Vision is to blend ancient tradition with modern technology, offering a
                     mindful way for people of all backgrounds to contribute to a collective act of
                     devotion wherever they are in the world.
                   </p>
                 </div>
 
-                {/* Purpose */}
-                <div className="md:pl-10">
+                {/* Key Purpose label */}
+                <div className="relative z-20 mx-auto mt-6 flex min-h-[110px] w-full max-w-xs flex-col items-center justify-center rounded-2xl bg-accent px-6 py-6 text-center text-white shadow-md md:col-start-2 md:row-start-1 md:ml-0 md:mr-auto md:mt-0 md:min-h-[125px] md:rounded-bl-none md:rounded-tl-none">
+                  <span aria-hidden="true" className="mb-3 text-2xl leading-none md:text-3xl">
+                    ✥
+                  </span>
+
+                  <p className="text-sm font-semibold md:text-base">Key Purpose</p>
+                </div>
+
+                {/* Purpose text + list */}
+                <div className="relative z-10 -mt-[55px] rounded-2xl bg-white px-6 pb-8 pt-20 shadow-sm sm:px-8 md:col-start-2 md:row-start-2 md:-mt-[62px] md:rounded-bl-none md:rounded-tl-none md:px-12 md:pb-10 md:pl-10 md:pt-24">
                   <div className="mb-3 flex items-center gap-2">
-                    <p className="max-w-md text-xs leading-relaxed text-[#30352f] md:text-sm">
+                    <p className="max-w-md text-xs leading-relaxed text-muted-foreground md:text-sm">
                       The Guru App came from the wish to offer a meaningful and lasting gift to the
                       world.
                     </p>
                   </div>
-                  <ul className="max-w-md space-y-2 text-xs leading-relaxed text-[#30352f] md:text-sm">
+                  <ul className="max-w-md space-y-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
                     <li className="flex gap-3">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                       <span>
@@ -127,7 +124,7 @@ function RouteComponent() {
                     </li>
                   </ul>
 
-                  <p className="max-w-md text-xs leading-relaxed text-[#30352f] md:text-sm">
+                  <p className="max-w-md text-xs leading-relaxed text-muted-foreground md:text-sm">
                     Whether you're a beginner or a lifelong practitioner, it offers a simple, sacred
                     way to connect with the spiritual community and contribute to a shared mission
                   </p>
