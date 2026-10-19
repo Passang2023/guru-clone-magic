@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import SectionHeader from "@/components/ui/header";
 import pmo from "@/assets/PMO_.png";
-import Draktshang from "@/assets/Draktshang.png";
+import Draktshang from "@/assets/draktshang.png";
 import DMedia from "@/assets/DMedia_IP.png";
 import Dculture from "@/assets/Dculture_DD.png";
 import GovTech from "@/assets/govtech.png";
