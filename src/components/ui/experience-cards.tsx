@@ -1,5 +1,7 @@
-import { useEffect, useRef } from "react";
-import video from "@/assets/video.mp4";
+import { useRef } from "react";
+import enhanced from "@/assets/ehanced.png";
+import fChem from "@/assets/f-chem.png";
+import voice from "@/assets/voice.png";
 import { useTranslation } from "@/lib/i18n";
 import type { Language } from "@/lib/language";
 
@@ -8,19 +10,19 @@ const CARDS = [
     title: "Digital Chem",
     description:
       "Swipe the screen as you would turn your chem to track your count. Your accumulation of merit flows into the collective count. The Guru bead reappears after 108 counts to indicate that you have completed one cycle.",
-    video: video,
+    image: fChem,
   },
   {
     title: "Enhanced Chem",
     description:
       "Enhance your existing chem practice with an NFC tag that seamlessly transfers your count to the app, making traditional counting easier to track digitally.",
-    video: video,
+    image: enhanced,
   },
   {
     title: "Voice Recognition",
     description:
       "By reciting the prayer correctly, your merit and prayer count will be registered, giving you another convenient way to record your practice.",
-    video: video,
+    image: voice,
   },
 ];
 
@@ -32,7 +34,6 @@ type ExperienceCardsProps = {
 
 export function ExperienceCards({ activeCard, onCardChange, lang = "en" }: ExperienceCardsProps) {
   const { t, dz } = useTranslation(lang);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const touchStartX = useRef<number | null>(null);
 
   const totalCards = CARDS.length;
@@ -59,19 +60,6 @@ export function ExperienceCards({ activeCard, onCardChange, lang = "en" }: Exper
     goToCard(delta < 0 ? activeCard + 1 : activeCard - 1);
   };
 
-  useEffect(() => {
-    videoRefs.current.forEach((vid, index) => {
-      if (!vid) return;
-
-      if (index === activeCard) {
-        void vid.play().catch(() => {});
-      } else {
-        vid.pause();
-        vid.currentTime = 0;
-      }
-    });
-  }, [activeCard]);
-
   return (
     <div className="relative lg:col-span-2">
       <div id="experience-scroll-track" className="relative lg:h-[300vh]">
@@ -81,19 +69,15 @@ export function ExperienceCards({ activeCard, onCardChange, lang = "en" }: Exper
             onTouchEnd={handleTouchEnd}
             className="flex h-[70vh] max-h-[720px] min-h-[520px] w-full flex-col overflow-hidden rounded-3xl bg-card shadow-xl transition-colors duration-500 md:h-[55vh] md:max-h-[560px] md:min-h-[420px] lg:h-[70vh] lg:max-h-[720px] lg:min-h-[520px]"
           >
-            {/* Video Section */}
+            {/* Image Section */}
             <div className="relative h-[65%] overflow-hidden bg-black">
               {CARDS.map((item, index) => (
-                <video
+                <img
                   key={item.title}
-                  ref={(el) => {
-                    videoRefs.current[index] = el;
-                  }}
-                  src={item.video}
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
+                  src={item.image}
+                  alt={t(item.title)}
+                  loading="lazy"
+                  decoding="async"
                   className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
                     index === activeCard
                       ? "translate-y-0 opacity-100"

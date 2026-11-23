@@ -128,6 +128,7 @@ export const TRANSLATIONS: Record<string, string> = {
   "Elder turning a traditional prayer wheel": `རྒན་མི་གིས་སྲོལ་རྒྱུན་གྱི་མཆོད་འཁོར་བསྐོར་བ།`,
   "Guru App Video": `གུ་རུ་རིམ་ལུགས་ཀྱི་བརྙན་ཁང་།`,
 
+  "Copyright 2026 ©": `པར་དབང་ ༢༠༢༦`,
   "Designed & Developed by": `འཆར་གཞི་དང་ལག་བསྟར་ཡོད་མཁན།`,
   "Visit Lotus Studio": `Lotus Studio་ལུ་འགྱོ་བ།`,
 };
