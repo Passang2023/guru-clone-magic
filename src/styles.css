@@ -153,3 +153,133 @@
     color: var(--color-foreground);
   }
 }
+
+.dz-text {
+  font-family: "Noto Sans Tibetan", system-ui, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.8;
+}
+
+.dz-text[class~="text-xs"],
+.dz-text [class~="text-xs"] {
+  font-size: 1rem;
+}
+
+.dz-text[class~="text-sm"],
+.dz-text [class~="text-sm"] {
+  font-size: 1.125rem;
+}
+
+.dz-text[class~="text-base"],
+.dz-text [class~="text-base"] {
+  font-size: 1.25rem;
+}
+
+.dz-text[class~="text-lg"],
+.dz-text [class~="text-lg"] {
+  font-size: 1.375rem;
+}
+
+.dz-text[class~="text-xl"],
+.dz-text [class~="text-xl"] {
+  font-size: 1.5rem;
+}
+
+.dz-text[class~="text-2xl"],
+.dz-text [class~="text-2xl"] {
+  font-size: 1.75rem;
+}
+
+.dz-text[class~="text-3xl"],
+.dz-text [class~="text-3xl"] {
+  font-size: 2.25rem;
+}
+
+.dz-text[class~="text-4xl"],
+.dz-text [class~="text-4xl"] {
+  font-size: 2.75rem;
+}
+
+.dz-text[class~="text-5xl"],
+.dz-text [class~="text-5xl"] {
+  font-size: 3.5rem;
+}
+
+.dz-text[class~="text-8xl"],
+.dz-text [class~="text-8xl"] {
+  font-size: 6.5rem;
+}
+
+@media (min-width: 640px) {
+  .dz-text[class~="sm:text-xs"],
+  .dz-text [class~="sm:text-xs"] {
+    font-size: 1rem;
+  }
+
+  .dz-text[class~="sm:text-sm"],
+  .dz-text [class~="sm:text-sm"] {
+    font-size: 1.125rem;
+  }
+
+  .dz-text[class~="sm:text-base"],
+  .dz-text [class~="sm:text-base"] {
+    font-size: 1.25rem;
+  }
+
+  .dz-text[class~="sm:text-lg"],
+  .dz-text [class~="sm:text-lg"] {
+    font-size: 1.375rem;
+  }
+
+  .dz-text[class~="sm:text-2xl"],
+  .dz-text [class~="sm:text-2xl"] {
+    font-size: 1.75rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .dz-text[class~="md:text-xs"],
+  .dz-text [class~="md:text-xs"] {
+    font-size: 1rem;
+  }
+
+  .dz-text[class~="md:text-sm"],
+  .dz-text [class~="md:text-sm"] {
+    font-size: 1.125rem;
+  }
+
+  .dz-text[class~="md:text-base"],
+  .dz-text [class~="md:text-base"] {
+    font-size: 1.25rem;
+  }
+
+  .dz-text[class~="md:text-lg"],
+  .dz-text [class~="md:text-lg"] {
+    font-size: 1.375rem;
+  }
+
+  .dz-text[class~="md:text-xl"],
+  .dz-text [class~="md:text-xl"] {
+    font-size: 1.5rem;
+  }
+
+  .dz-text[class~="md:text-3xl"],
+  .dz-text [class~="md:text-3xl"] {
+    font-size: 2.25rem;
+  }
+
+  .dz-text[class~="md:text-4xl"],
+  .dz-text [class~="md:text-4xl"] {
+    font-size: 2.75rem;
+  }
+
+  .dz-text[class~="md:text-5xl"],
+  .dz-text [class~="md:text-5xl"] {
+    font-size: 3.5rem;
+  }
+
+  .dz-text[class~="md:text-8xl"],
+  .dz-text [class~="md:text-8xl"] {
+    font-size: 6.5rem;
+  }
+}

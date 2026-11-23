@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import video from "@/assets/video.mp4";
-import nfc from "@/assets/nfc.mp4";
+import { useTranslation } from "@/lib/i18n";
+import type { Language } from "@/lib/language";
 
 const CARDS = [
   {
@@ -26,9 +27,11 @@ const CARDS = [
 type ExperienceCardsProps = {
   activeCard: number;
   onCardChange?: (index: number) => void;
+  lang?: Language;
 };
 
-export function ExperienceCards({ activeCard, onCardChange }: ExperienceCardsProps) {
+export function ExperienceCards({ activeCard, onCardChange, lang = "en" }: ExperienceCardsProps) {
+  const { t, dz } = useTranslation(lang);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const touchStartX = useRef<number | null>(null);
 
@@ -115,16 +118,23 @@ export function ExperienceCards({ activeCard, onCardChange }: ExperienceCardsPro
                         : "-translate-y-8 opacity-0"
                   }`}
                 >
-                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent">
-                    Feature 0{index + 1}
+                  <p
+                    className={dz(
+                      "mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-accent",
+                    )}
+                  >
+                    {t("Feature 0")}
+                    {index + 1}
                   </p>
 
-                  <h3 className="text-3xl font-light leading-tight text-foreground md:text-4xl">
-                    {item.title}
+                  <h3
+                    className={dz("text-3xl font-light leading-tight text-foreground md:text-4xl")}
+                  >
+                    {t(item.title)}
                   </h3>
 
-                  <p className="mt-4 text-sm leading-7 text-muted-foreground md:text-base">
-                    {item.description}
+                  <p className={dz("mt-4 text-sm leading-7 text-muted-foreground md:text-base")}>
+                    {t(item.description)}
                   </p>
                 </div>
               ))}
@@ -137,7 +147,8 @@ export function ExperienceCards({ activeCard, onCardChange }: ExperienceCardsPro
               <button
                 key={item.title}
                 type="button"
-                aria-label={`Go to ${item.title}`}
+                aria-label={`${t("Go to ")}${t(item.title)}`}
+
                 aria-current={index === activeCard}
                 onClick={() => goToCard(index)}
                 className={`h-2 rounded-full transition-all duration-300 ${

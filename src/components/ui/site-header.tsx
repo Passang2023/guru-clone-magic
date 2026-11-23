@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu } from "lucide-react";
 
 import Guruapp from "@/assets/Guruapp_logo.png";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { LANGUAGE_HREFS, NAV_ITEMS, type Language, type PageKey } from "@/lib/language";
 
 type SiteHeaderProps = {
-  active?: "home" | "about" | "development" | "download";
+  active?: PageKey;
+  lang?: Language;
 };
 
 function NavLink({
@@ -32,20 +34,65 @@ function NavLink({
   );
 }
 
-export function SiteHeader({ active }: SiteHeaderProps) {
+function LanguageSwitcher({
+  lang,
+  active,
+  onNavigate,
+  className = "",
+}: {
+  lang: Language;
+  active: PageKey;
+  onNavigate?: () => void;
+  className?: string;
+}) {
+  const hrefs = LANGUAGE_HREFS[active];
+
+  return (
+    <div className={`flex items-center gap-2 ${className}`}>
+      <a
+        href={hrefs.en}
+        onClick={onNavigate}
+        aria-current={lang === "en" ? "true" : undefined}
+        className={`text-sm font-medium transition-colors hover:text-accent ${
+          lang === "en" ? "text-accent" : "text-foreground/60"
+        }`}
+      >
+        EN
+      </a>
+      <span aria-hidden="true" className="text-sm text-foreground/30">
+        |
+      </span>
+      <a
+        href={hrefs.dz}
+        onClick={onNavigate}
+        lang="dz"
+        aria-current={lang === "dz" ? "true" : undefined}
+        className={`text-sm font-medium transition-colors hover:text-accent ${
+          lang === "dz" ? "text-accent" : "text-foreground/60"
+        }`}
+      >
+        རྫོང་ཁ་
+      </a>
+    </div>
+  );
+}
+
+export function SiteHeader({ active = "home", lang = "en" }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
 
-  const navItems = [
-    { href: "/", label: "Home", key: "home" },
-    { href: "/about", label: "About", key: "about" },
-    { href: "/development", label: "Development", key: "development" },
-    { href: "/download", label: "Download App", key: "download" },
-  ] as const;
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    return () => {
+      document.documentElement.lang = "en";
+    };
+  }, [lang]);
+
+  const navItems = NAV_ITEMS[lang];
 
   return (
     <header className="fixed left-1/2 top-4 z-50 w-[min(95%,1200px)] -translate-x-1/2 rounded-full border border-border/60 bg-background/70 px-4 py-3 backdrop-blur-xl md:px-6">
       <div className="flex items-center justify-between gap-4">
-        <a href="/" className="flex items-center gap-2">
+        <a href={LANGUAGE_HREFS[active][lang]} className="flex items-center gap-2">
           <img src={Guruapp} alt="Guru App logo" className="h-8 w-6" />
         </a>
 
@@ -55,6 +102,11 @@ export function SiteHeader({ active }: SiteHeaderProps) {
               {item.label}
             </NavLink>
           ))}
+          <LanguageSwitcher
+            lang={lang}
+            active={active}
+            className="ml-1 border-l border-border/60 pl-5"
+          />
         </nav>
 
         <Sheet open={open} onOpenChange={setOpen}>
@@ -82,6 +134,14 @@ export function SiteHeader({ active }: SiteHeaderProps) {
                   </a>
                 </SheetClose>
               ))}
+              <div className="mt-3 border-t border-border pt-4">
+                <LanguageSwitcher
+                  lang={lang}
+                  active={active}
+                  onNavigate={() => setOpen(false)}
+                  className="px-3"
+                />
+              </div>
             </nav>
           </SheetContent>
         </Sheet>

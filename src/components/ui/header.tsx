@@ -18,17 +18,14 @@ const SectionHeader = ({
           {tagline}
         </p>
       )}
-      <h2 className="text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
+      <h2 className="whitespace-pre-line text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl">
         {title}
       </h2>
 
       {description && (
-        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-          {description}
-        </p>
+        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{description}</p>
       )}
     </div>
-    
   );
 };
 

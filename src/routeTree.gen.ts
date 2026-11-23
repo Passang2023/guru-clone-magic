@@ -13,6 +13,10 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DevelopmentRouteImport } from './routes/development'
 import { Route as DownloadRouteImport } from './routes/download'
+import { Route as DzAboutDzRouteImport } from './routes/dz.about-dz'
+import { Route as DzDevelopmentsDzRouteImport } from './routes/dz.developments-dz'
+import { Route as DzDownloadAppRouteImport } from './routes/dz.download-app'
+import { Route as DzHomeDzRouteImport } from './routes/dz.home-dz'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +38,46 @@ const DownloadRoute = DownloadRouteImport.update({
   path: '/download',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DzAboutDzRoute = DzAboutDzRouteImport.update({
+  id: '/dz/about-dz',
+  path: '/dz/about-dz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DzDevelopmentsDzRoute = DzDevelopmentsDzRouteImport.update({
+  id: '/dz/developments-dz',
+  path: '/dz/developments-dz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DzDownloadAppRoute = DzDownloadAppRouteImport.update({
+  id: '/dz/download-app',
+  path: '/dz/download-app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DzHomeDzRoute = DzHomeDzRouteImport.update({
+  id: '/dz/home-dz',
+  path: '/dz/home-dz',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/development': typeof DevelopmentRoute
   '/download': typeof DownloadRoute
+  '/dz/about-dz': typeof DzAboutDzRoute
+  '/dz/developments-dz': typeof DzDevelopmentsDzRoute
+  '/dz/download-app': typeof DzDownloadAppRoute
+  '/dz/home-dz': typeof DzHomeDzRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/development': typeof DevelopmentRoute
   '/download': typeof DownloadRoute
+  '/dz/about-dz': typeof DzAboutDzRoute
+  '/dz/developments-dz': typeof DzDevelopmentsDzRoute
+  '/dz/download-app': typeof DzDownloadAppRoute
+  '/dz/home-dz': typeof DzHomeDzRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +85,42 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/development': typeof DevelopmentRoute
   '/download': typeof DownloadRoute
+  '/dz/about-dz': typeof DzAboutDzRoute
+  '/dz/developments-dz': typeof DzDevelopmentsDzRoute
+  '/dz/download-app': typeof DzDownloadAppRoute
+  '/dz/home-dz': typeof DzHomeDzRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/development' | '/download'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/development'
+    | '/download'
+    | '/dz/about-dz'
+    | '/dz/developments-dz'
+    | '/dz/download-app'
+    | '/dz/home-dz'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/development' | '/download'
-  id: '__root__' | '/' | '/about' | '/development' | '/download'
+  to:
+    | '/'
+    | '/about'
+    | '/development'
+    | '/download'
+    | '/dz/about-dz'
+    | '/dz/developments-dz'
+    | '/dz/download-app'
+    | '/dz/home-dz'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/development'
+    | '/download'
+    | '/dz/about-dz'
+    | '/dz/developments-dz'
+    | '/dz/download-app'
+    | '/dz/home-dz'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +128,10 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   DevelopmentRoute: typeof DevelopmentRoute
   DownloadRoute: typeof DownloadRoute
+  DzAboutDzRoute: typeof DzAboutDzRoute
+  DzDevelopmentsDzRoute: typeof DzDevelopmentsDzRoute
+  DzDownloadAppRoute: typeof DzDownloadAppRoute
+  DzHomeDzRoute: typeof DzHomeDzRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +164,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DownloadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dz/about-dz': {
+      id: '/dz/about-dz'
+      path: '/dz/about-dz'
+      fullPath: '/dz/about-dz'
+      preLoaderRoute: typeof DzAboutDzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dz/developments-dz': {
+      id: '/dz/developments-dz'
+      path: '/dz/developments-dz'
+      fullPath: '/dz/developments-dz'
+      preLoaderRoute: typeof DzDevelopmentsDzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dz/download-app': {
+      id: '/dz/download-app'
+      path: '/dz/download-app'
+      fullPath: '/dz/download-app'
+      preLoaderRoute: typeof DzDownloadAppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dz/home-dz': {
+      id: '/dz/home-dz'
+      path: '/dz/home-dz'
+      fullPath: '/dz/home-dz'
+      preLoaderRoute: typeof DzHomeDzRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +200,10 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   DevelopmentRoute: DevelopmentRoute,
   DownloadRoute: DownloadRoute,
+  DzAboutDzRoute: DzAboutDzRoute,
+  DzDevelopmentsDzRoute: DzDevelopmentsDzRoute,
+  DzDownloadAppRoute: DzDownloadAppRoute,
+  DzHomeDzRoute: DzHomeDzRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
