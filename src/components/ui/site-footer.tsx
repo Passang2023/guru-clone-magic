@@ -12,7 +12,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Language }) {
     >
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 md:flex-row md:px-10">
         <span className={dz("text-sm text-muted-foreground md:flex-1 md:text-left")}>
-          Copyright 2026 ©
+          {t("Copyright 2026 ©")}
         </span>
 
         <img src={Guruapp} alt="Guru App" className="h-8 w-6" />
@@ -26,7 +26,7 @@ export function SiteFooter({ lang = "en" }: { lang?: Language }) {
             aria-label={t("Visit Lotus Studio")}
             className="underline-offset-4 hover:underline"
           >
-            Lotus Studio
+            lotusstudio.bt
           </a>
           .
         </p>

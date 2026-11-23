@@ -200,14 +200,12 @@ export function DevelopmentPage({ lang }: { lang: Language }) {
                   </p>
                 </div>
 
-                <div className="md:col-span-4 relative h-full min-h-[260px] md:min-h-0">
-                  <div className="absolute inset-0 overflow-hidden md:rounded-l-[100px] md:left-[-30px] top-[-10%] bottom-[-10%] right-[-10%]">
-                    <img
-                      src={labtop}
-                      alt="Laptop and ceremonial offerings"
-                      className="absolute inset-0 w-full h-full object-cover"
-                    />
-                  </div>
+                <div className="md:col-span-4 relative min-h-[260px] md:min-h-full overflow-hidden">
+                  <img
+                    src={labtop}
+                    alt="Laptop and ceremonial offerings"
+                    className="h-full w-full object-cover object-center"
+                  />
                 </div>
               </div>
             </div>
