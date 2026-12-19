@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DevelopmentRouteImport } from './routes/development'
 import { Route as DownloadRouteImport } from './routes/download'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as AnnouncementsIndexRouteImport } from './routes/announcements.index'
 import { Route as AnnouncementsEndOfServiceRouteImport } from './routes/announcements.end-of-service'
 import { Route as DzAboutDzRouteImport } from './routes/dz.about-dz'
@@ -38,6 +39,11 @@ const DevelopmentRoute = DevelopmentRouteImport.update({
 const DownloadRoute = DownloadRouteImport.update({
   id: '/download',
   path: '/download',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AnnouncementsIndexRoute = AnnouncementsIndexRouteImport.update({
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/development': typeof DevelopmentRoute
   '/download': typeof DownloadRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/announcements/end-of-service': typeof AnnouncementsEndOfServiceRoute
   '/dz/about-dz': typeof DzAboutDzRoute
   '/dz/developments-dz': typeof DzDevelopmentsDzRoute
@@ -89,6 +96,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/development': typeof DevelopmentRoute
   '/download': typeof DownloadRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/announcements/end-of-service': typeof AnnouncementsEndOfServiceRoute
   '/dz/about-dz': typeof DzAboutDzRoute
   '/dz/developments-dz': typeof DzDevelopmentsDzRoute
@@ -102,6 +110,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/development': typeof DevelopmentRoute
   '/download': typeof DownloadRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/announcements/end-of-service': typeof AnnouncementsEndOfServiceRoute
   '/dz/about-dz': typeof DzAboutDzRoute
   '/dz/developments-dz': typeof DzDevelopmentsDzRoute
@@ -116,6 +125,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/development'
     | '/download'
+    | '/privacy-policy'
     | '/announcements/end-of-service'
     | '/dz/about-dz'
     | '/dz/developments-dz'
@@ -128,6 +138,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/development'
     | '/download'
+    | '/privacy-policy'
     | '/announcements/end-of-service'
     | '/dz/about-dz'
     | '/dz/developments-dz'
@@ -140,6 +151,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/development'
     | '/download'
+    | '/privacy-policy'
     | '/announcements/end-of-service'
     | '/dz/about-dz'
     | '/dz/developments-dz'
@@ -153,6 +165,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   DevelopmentRoute: typeof DevelopmentRoute
   DownloadRoute: typeof DownloadRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   AnnouncementsEndOfServiceRoute: typeof AnnouncementsEndOfServiceRoute
   DzAboutDzRoute: typeof DzAboutDzRoute
   DzDevelopmentsDzRoute: typeof DzDevelopmentsDzRoute
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/download'
       fullPath: '/download'
       preLoaderRoute: typeof DownloadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/announcements/': {
@@ -241,6 +261,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   DevelopmentRoute: DevelopmentRoute,
   DownloadRoute: DownloadRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   AnnouncementsEndOfServiceRoute: AnnouncementsEndOfServiceRoute,
   DzAboutDzRoute: DzAboutDzRoute,
   DzDevelopmentsDzRoute: DzDevelopmentsDzRoute,

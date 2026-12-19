@@ -45,7 +45,7 @@ function LanguageSwitcher({
   onNavigate?: () => void;
   className?: string;
 }) {
-  const hrefs = LANGUAGE_HREFS[active];
+  const hrefs = LANGUAGE_HREFS[active] ?? LANGUAGE_HREFS.home;
 
   return (
     <div className={`flex items-center gap-2 ${className}`}>
@@ -89,10 +89,12 @@ export function SiteHeader({ active = "home", lang = "en" }: SiteHeaderProps) {
 
   const navItems = NAV_ITEMS[lang];
 
+  const activeHrefs = LANGUAGE_HREFS[active] ?? LANGUAGE_HREFS.home;
+
   return (
     <header className="fixed left-1/2 top-4 z-50 w-[min(95%,1200px)] -translate-x-1/2 rounded-full border border-border/60 bg-background/70 px-4 py-3 backdrop-blur-xl md:px-6">
       <div className="flex items-center justify-between gap-4">
-        <a href={LANGUAGE_HREFS[active][lang]} className="flex items-center gap-2">
+        <a href={activeHrefs[lang]} className="flex items-center gap-2">
           <img src={Guruapp} alt="Guru App logo" className="h-8 w-6" />
         </a>
 

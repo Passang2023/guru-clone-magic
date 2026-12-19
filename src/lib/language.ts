@@ -6,7 +6,8 @@ export type PageKey =
   | "development"
   | "download"
   | "announcements"
-  | "announcement-end-of-service";
+  | "announcement-end-of-service"
+  | "privacy-policy";
 
 export const NAV_ITEMS: Record<Language, { key: PageKey; href: string; label: string }[]> = {
   en: [
@@ -35,4 +36,5 @@ export const LANGUAGE_HREFS: Record<PageKey, Record<Language, string>> = {
     en: "/announcements/end-of-service",
     dz: "/announcements/end-of-service",
   },
+  "privacy-policy": { en: "/privacy-policy", dz: "/privacy-policy" },
 };
