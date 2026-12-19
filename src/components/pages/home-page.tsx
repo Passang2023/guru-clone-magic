@@ -62,6 +62,35 @@ export function HomePage({ lang }: { lang: Language }) {
         </div>
       </section>
 
+      <section aria-label="Announcement" className="border-y border-border/60 bg-background">
+        <div className="mx-auto max-w-7xl px-6 py-6 md:px-10 md:py-7">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8">
+            <div className="max-w-3xl">
+              <p className={dz("text-xs font-semibold uppercase tracking-[0.25em] text-accent")}>
+                {t("Announcement")}
+              </p>
+              <h2 className={dz("mt-2 text-lg font-semibold tracking-tight text-foreground md:text-xl")}>
+                {t("A Note to Our Community")}
+              </h2>
+              <p className={dz("mt-2 text-sm leading-relaxed text-muted-foreground md:text-base")}>
+                {t(
+                  "Guru App services will come to an end on 2 January 2027. We invite you to read our announcement.",
+                )}
+              </p>
+            </div>
+
+            <a
+              href="/announcements/end-of-service"
+              className={dz(
+                "inline-flex shrink-0 items-center self-start text-sm font-medium text-foreground underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background md:self-center",
+              )}
+            >
+              {t("Read Full Announcement →")}
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden pt-16 pb-24 md:py-12">
         <div className="mx-auto max-w-7xl px-6 md:px-10">
           <div className="mx-auto mb-16 max-w-2xl text-center md:mb-20">
